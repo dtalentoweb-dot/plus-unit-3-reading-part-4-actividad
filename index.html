@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rainforests – Heading Activity</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0b2a14 0%, #0d3b1e 40%, #0a2410 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 36px 16px;
+    }
+
+    body::before, body::after {
+      content: '🌿';
+      position: fixed;
+      font-size: 6rem;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+    body::before { top: -20px; left: -20px; transform: rotate(-30deg); }
+    body::after  { bottom: -20px; right: -20px; transform: rotate(150deg); }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 26px;
+      padding: 44px 40px;
+      max-width: 860px;
+      width: 100%;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .header .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #2d8a4e, #52c97b);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .header p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.93rem;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .heading-bank {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(82,201,123,0.25);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 30px;
+    }
+    .heading-bank .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #52c97b;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .heading-bank .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .h-tag {
+      background: rgba(82,201,123,0.12);
+      border: 1px solid rgba(82,201,123,0.3);
+      color: #7fe6a0;
+      border-radius: 20px;
+      padding: 5px 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .paragraphs { display: flex; flex-direction: column; gap: 16px; }
+
+    .para-row {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: border-color 0.35s, background 0.35s;
+    }
+
+    .para-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .para-num {
+      background: linear-gradient(135deg, #2d8a4e, #52c97b);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 10px;
+      color: #52c97b;
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    select.heading-pick {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: rgba(82,201,123,0.1);
+      color: #a8f0c0;
+      border: 2px solid rgba(82,201,123,0.4);
+      border-radius: 10px;
+      padding: 6px 34px 6px 12px;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      min-width: 220px;
+    }
+    select.heading-pick:focus {
+      border-color: #52c97b;
+      background: rgba(82,201,123,0.18);
+    }
+    select.heading-pick option {
+      background: #0d3b1e;
+      color: #fff;
+    }
+
+    .feedback-icon { font-size: 1.1rem; }
+
+    .para-body {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.93rem;
+      line-height: 1.75;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 12px;
+    }
+
+    .para-row.correct {
+      background: rgba(46,204,113,0.1);
+      border-color: rgba(46,204,113,0.45);
+    }
+    .para-row.wrong {
+      background: rgba(231,76,60,0.1);
+      border-color: rgba(231,76,60,0.4);
+    }
+
+    select.heading-pick.correct {
+      border-color: #27ae60;
+      background: rgba(39,174,96,0.25);
+      color: #2ecc71;
+    }
+    select.heading-pick.wrong {
+      border-color: #e74c3c;
+      background: rgba(231,76,60,0.18);
+      color: #ff6b6b;
+    }
+
+    #score-box {
+      display: none;
+      margin-top: 26px;
+      border-radius: 18px;
+      padding: 22px 28px;
+      text-align: center;
+      animation: popIn 0.45s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    #score-box.show { display: block; }
+    #score-box .s-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    #score-box .s-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    #score-box .s-msg { font-size: 0.95rem; margin-top: 8px; opacity: 0.85; }
+    #score-box.great { background: rgba(46,204,113,0.18); border: 1px solid rgba(46,204,113,0.45); color: #2ecc71; }
+    #score-box.good  { background: rgba(243,156,18,0.15); border: 1px solid rgba(243,156,18,0.4);  color: #f39c12; }
+    #score-box.low   { background: rgba(231,76,60,0.14);  border: 1px solid rgba(231,76,60,0.4);   color: #ff6b6b; }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 13px;
+      padding: 14px 36px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      letter-spacing: 0.2px;
+    }
+    button:hover  { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+    button:active { transform: translateY(0); }
+    #check-btn {
+      background: linear-gradient(135deg, #2d8a4e, #52c97b);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(82,201,123,0.35);
+    }
+    #reset-btn {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.13);
+    }
+    #reset-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85) translateY(10px); }
+      to   { opacity: 1; transform: scale(1)    translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 24px 16px; }
+      .header h1 { font-size: 1.5rem; }
+      select.heading-pick { min-width: 170px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="header">
+    <div class="badge">🌿 Reading Activity</div>
+    <h1>🌳 Rainforests</h1>
+    <p>Choose the correct heading for each paragraph.<br>
+    <strong style="color:rgba(255,255,255,0.65)">Note:</strong> there is one extra heading you will <em>not</em> need.</p>
+  </div>
+
+  <div class="heading-bank">
+    <div class="label">📋 Available Headings</div>
+    <div class="tags">
+      <span class="h-tag">Ancient inhabitants</span>
+      <span class="h-tag">A fitting Climate for species</span>
+      <span class="h-tag">The influence of humans</span>
+      <span class="h-tag">The need of special skills to survive</span>
+      <span class="h-tag">The future of rainforests</span>
+      <span class="h-tag">Rainforests on planet Earth</span>
+      <span class="h-tag">Harmful species</span>
+      <span class="h-tag">A wide variety of fauna</span>
+    </div>
+  </div>
+
+  <div class="paragraphs" id="paragraphs">
+
+    <div class="para-row" data-answer="Rainforests on planet Earth">
+      <div class="para-title">
+        <span class="para-num">1</span>
+        <div class="select-wrap">
+          <select class="heading-pick"><option value="">— Select heading —</option></select>
+        </div>
+        <span class="feedback-icon"></span>
+      </div>
+      <div class="para-body">
+        Where can you find more animal species than anywhere else in the world? It is not a zoo or the circus. It is a very special kind of ecosystem called a rainforest, and most rainforests can be found in tropical climates in the Southern Hemisphere. A "hemisphere" is a half of the earth, so the Northern Hemisphere is the northern half, and the Southern Hemisphere is the southern half of Earth. They are divided by a line called the Equator. The Northern Hemisphere starts just above the equator and ends at the Arctic Circle. The Southern Hemisphere starts just below the Equator and ends at the South Pole in Antarctica.
+      </div>
+    </div>
+
+    <div class="para-row" data-answer="A fitting Climate for species">
+      <div class="para-title">
+        <span class="para-num">2</span>
+        <div class="select-wrap">
+          <select class="heading-pick"><option value="">— Select heading —</option></select>
+        </div>
+        <span class="feedback-icon"></span>
+      </div>
+      <div class="para-body">
+        The two most common climates in the Southern Hemisphere, temperate and tropical, both have lots of precipitation. The difference is that temperate climates have warm summers and cold winters, while tropical climates are warm all year long. Because there's lots of rain and the temperature stays at about 75–85 degrees Fahrenheit year-round, rainforests in tropical climates have optimal conditions for many animal species. Rainforest animals do not have to worry about freezing during the winter or finding shade in the summer. Besides, as it rains almost daily, animals rarely have to search for water. This makes tropical rainforests a proper home for many species.
+      </div>
+    </div>
+
+    <div class="para-row" data-answer="Ancient inhabitants">
+      <div class="para-title">
+        <span class="para-num">3</span>
+        <div class="select-wrap">
+          <select class="heading-pick"><option value="">— Select heading —</option></select>
+        </div>
+        <span class="feedback-icon"></span>
+      </div>
+      <div class="para-body">
+        In addition to their tropical climates, another reason why rainforests are environment to so many different sorts of animals is because they are dateless ecosystems on Earth. Scientists think that some rainforests have been around since dinosaurs roamed the Earth as far as at least 100 million years ago. There are fossil clues which indicate that these habitats were the home of a wide variety of extinct species. They reproduced, hunted, and competed for survival in these lands thousands of years ago.
+      </div>
+    </div>
+
+    <div class="para-row" data-answer="A wide variety of fauna">
+      <div class="para-title">
+        <span class="para-num">4</span>
+        <div class="select-wrap">
+          <select class="heading-pick"><option value="">— Select heading —</option></select>
+        </div>
+        <span class="feedback-icon"></span>
+      </div>
+      <div class="para-body">
+        One of the most famous rainforests in the world is the Amazon rainforest in Brazil. Jaguars, toucans, parrots, and tarantulas all call it home. Yet this is only a small sample of rainforest animals. Many other rare and often endangered animals can be found in rainforests, like the okapi. This beautiful creature has striped hindquarters and front legs like a zebra. Okapis also have tall perky ears, like a giraffe, and they mostly live in the Ituri rainforest of Central Africa. In fact, there are so many different types of animals in tropical rainforests that we have not been able to name all the species yet.
+      </div>
+    </div>
+
+    <div class="para-row" data-answer="Harmful species">
+      <div class="para-title">
+        <span class="para-num">5</span>
+        <div class="select-wrap">
+          <select class="heading-pick"><option value="">— Select heading —</option></select>
+        </div>
+        <span class="feedback-icon"></span>
+      </div>
+      <div class="para-body">
+        Rainforests are also home to some animals you may want to avoid, like flying snakes (although their name is actually a misnomer since they can only glide and not gain altitude) and spiders that eat birds. Other rainforest animals, like the coral snake and the poison arrow frog, produce a natural poison that protects them from harm. Get too close, and they could easily harm you with poison. Many of these species are endemic to tropical rainforests, meaning that rainforests are the only place they live on Earth.
+      </div>
+    </div>
+
+    <div class="para-row" data-answer="The need of special skills to survive">
+      <div class="para-title">
+        <span class="para-num">6</span>
+        <div class="select-wrap">
+          <select class="heading-pick"><option value="">— Select heading —</option></select>
+        </div>
+        <span class="feedback-icon"></span>
+      </div>
+      <div class="para-body">
+        Some species have had to adapt to their surroundings in the rainforest in order to survive. For example, toucans and parrots both have very large, strong beaks. These powerful beaks make it easy for them to crack open the tough shells of nuts that grow on many rainforest trees. Birds with small beaks, like robins and sparrows living in the Northern Hemisphere, probably would not be able to survive in the rainforest without being able to crack open hard nuts. Another way animals adapt to life in the rainforest is by camouflaging themselves to hide from predators. When some butterflies close their wings, they look identical to leaves, which masks them from predators.
+      </div>
+    </div>
+
+    <div class="para-row" data-answer="The influence of humans">
+      <div class="para-title">
+        <span class="para-num">7</span>
+        <div class="select-wrap">
+          <select class="heading-pick"><option value="">— Select heading —</option></select>
+        </div>
+        <span class="feedback-icon"></span>
+      </div>
+      <div class="para-body">
+        Despite the biodiversity in the rainforests of the Southern Hemisphere, many species are quickly becoming extinct, as people cut down trees and destroy natural habitats. Other threats to species of the rainforest include illegally trading monkeys to sell them as pets and killing jaguars for their highly valued skins. Pollution from mining has killed many types of fish as well. Because of the unique tropical climate in rainforests of the Southern Hemisphere, the animals within these ecosystems most likely cannot survive elsewhere if their habitats are destroyed. It is crucial to take care of our planet, especially the rainforests, so that these animals can continue to thrive.
+      </div>
+    </div>
+
+  </div>
+
+  <div id="score-box">
+    <div class="s-label">Your score</div>
+    <div class="s-number" id="score-number">–</div>
+    <div class="s-msg" id="score-msg"></div>
+  </div>
+
+  <div class="btn-row">
+    <button id="check-btn">✅ Check Answers</button>
+    <button id="reset-btn">🔄 Reset Exercise</button>
+  </div>
+
+</div>
+
+<script>
+  const headings = [
+    "Ancient inhabitants",
+    "A fitting Climate for species",
+    "The influence of humans",
+    "The need of special skills to survive",
+    "The future of rainforests",
+    "Rainforests on planet Earth",
+    "Harmful species",
+    "A wide variety of fauna"
+  ];
+
+  document.querySelectorAll('select.heading-pick').forEach(sel => {
+    headings.forEach(h => {
+      const opt = document.createElement('option');
+      opt.value = h;
+      opt.textContent = h;
+      sel.appendChild(opt);
+    });
+  });
+
+  document.getElementById('check-btn').addEventListener('click', () => {
+    let correct = 0;
+    const rows = document.querySelectorAll('.para-row');
+
+    rows.forEach(row => {
+      const sel    = row.querySelector('select.heading-pick');
+      const icon   = row.querySelector('.feedback-icon');
+      const answer = row.dataset.answer;
+      const chosen = sel.value;
+
+      sel.classList.remove('correct', 'wrong');
+      row.classList.remove('correct', 'wrong');
+
+      if (chosen === answer) {
+        correct++;
+        sel.classList.add('correct');
+        row.classList.add('correct');
+        icon.textContent = '✔️';
+      } else {
+        sel.classList.add('wrong');
+        row.classList.add('wrong');
+        icon.textContent = '❌';
+      }
+    });
+
+    const total = rows.length;
+    const box   = document.getElementById('score-box');
+    document.getElementById('score-number').textContent = `${correct} / ${total}`;
+
+    box.classList.remove('great', 'good', 'low', 'show');
+
+    let cls, msg;
+    if (correct === total) {
+      cls = 'great'; msg = '🎉 Outstanding! Every heading is perfect!';
+    } else if (correct >= Math.ceil(total * 0.6)) {
+      cls = 'good';  msg = '👍 Well done! Review the highlighted ones.';
+    } else {
+      cls = 'low';   msg = '📖 Keep reading and try again!';
+    }
+
+    box.classList.add(cls, 'show');
+    document.getElementById('score-msg').textContent = msg;
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    document.querySelectorAll('.para-row').forEach(row => {
+      row.classList.remove('correct', 'wrong');
+      const sel  = row.querySelector('select.heading-pick');
+      const icon = row.querySelector('.feedback-icon');
+      sel.value = '';
+      sel.classList.remove('correct', 'wrong');
+      icon.textContent = '';
+    });
+    const box = document.getElementById('score-box');
+    box.classList.remove('show', 'great', 'good', 'low');
+  });
+</script>
+
+</body>
+</html>
